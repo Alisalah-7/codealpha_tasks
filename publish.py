@@ -21,12 +21,25 @@ items=[
 ('04/02-synthetic.txt','Local response','python task_04_network_ids/lab.py demo','Masked events and timestamped tickets'),
 ('04/03-tests.txt','Pipeline','python run.py test','10 passed including continuous input'),
 ('04/04-kali.txt','Kali validation','python3 run.py engine and bash task_04_network_ids/isolated.sh','Five replays and isolated live capture')]
+items += [
+('01/01-startup.png','Startup','Before analysis','Empty table and disabled exports'),
+('01/02-overview.png','Dashboard','Analyze samples','Ten records, 484 IPv4 bytes'),
+('01/03-packets.png','Packet records','Table and DNS detail','Addresses, ports and time shown'),
+('01/04-distribution.png','Charts','All labels','Five labels and ten time points'),
+('01/05-details.png','Layer sizes','HTTP request','20 + 20 + 43 = 83 bytes'),
+('01/06-filter.png','Filter','HTTP selected','Two packets, 163 bytes'),
+('01/07-loopback.png','UDP receipt','Send local message','19 application bytes received'),
+('01/08-summary.png','Statistics','After reset','Mean size 48.4 bytes'),
+('01/09-export.png','Download','JSON after CSV','Two filtered HTTP rows'),
+('01/10-error.png','Recovery','Injected invalid response','Retry guidance and cleared data'),
+('01/11-tests.txt','Python tests','python run.py task1-test','14 passed, no failures or skips'),
+('01/12-mobile.png','Mobile layout','390 px browser','Table scroll stays inside the page')]
 paths=['evidence/task_'+row[0] for row in items]
 links=[base+'blob/main/'+p for p in paths]
 refs=re.findall(r'\((https://[^)]+)\)',Path('docs/references.md').read_text(encoding='utf8'))
 
 def report():
-    md=['# Evidence register','', 'Observed 16 December 2026. PNG states captured by python run.py evidence. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.','',
+    md=['# Evidence register','', 'Observed 16 December 2026. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.','',
         '|ID|Task|Requirement|Source or state|Observed caption|File|','|---|---|---|---|---|---|']
     for i,(path,req,source,outcome) in enumerate(items):
         md.append(f'|E{i+1:02}|{path[:2]}|{req}|{source}|{outcome}|[{path[3:]}](task_{path})|')
@@ -53,7 +66,7 @@ def report():
         label(54,799,'CODEALPHA    /    CYBER SECURITY                                   16 DEC 2026',10,'#7CE9D0',True)
         label(54,752,title,27,'#FFFFFF',True)
         label(54,35,'DEFENSIVE SECURITY LAB      /      LOCAL REVIEW',9,teal,True)
-        label(505,35,f'0{n} / 04',9)
+        label(505,35,f'0{n} / 06',9)
     def title(y,s):
         label(54,y,s,16,teal,True)
     def flow(y,steps):
@@ -63,18 +76,36 @@ def report():
             label(x+8,y+16,s,10,ink,True)
             if j<3:
                 label(x+114,y+16,'>')
-    page(1,'Defensive security lab')
-    title(667,'Executive summary')
-    body(635,'Two projects explore decisions before and after a warning. A learner verifies an unexpected request. A lab analyst reviews a network policy alert and decides whether to investigate.')
-    body(560,'The browser passed four scoring paths. Ten Python tests passed. Synthetic inputs produced three incident records and two local tickets. Suricata also matched three rules during replay and isolated live capture.')
-    title(455,'02   /   Phishing awareness')
-    flow(390,['Read cues','Inspect details','Decide','Review'])
-    title(325,'04   /   Network monitoring')
-    flow(260,['EVE JSON','Validate','Store tickets','Display'])
-    title(188,'Scope and method')
-    body(156,'Windows with Python 3.12.3 and Edge 159, plus Kali Linux 2026.3. The work used fictional exercises, two first-party incident accounts and generated lab data. Only controlled loopback traffic was captured in Kali.')
+    page(1,'Three defensive security labs')
+    title(670,'Executive summary')
+    body(639,'From a single IPv4 packet to a network alert, these labs teach readers to inspect evidence before acting. The awareness lesson applies the same habit to unexpected messages.')
+    body(566,'All 24 Python tests passed. Two browser suites exercised the dashboards and training course. A separate Kali session verified three Suricata rules.')
+    for j,(name,steps) in enumerate([
+        ('01   /   Packet analysis',['IPv4 samples','Parse','Filter','Export']),
+        ('02   /   Phishing awareness',['Read cues','Inspect details','Decide','Review']),
+        ('04   /   Network monitoring',['EVE JSON','Validate','Store tickets','Display'])]):
+        title(492-j*105,name)
+        flow(432-j*105,steps)
+    title(176,'Scope and method')
+    body(145,'Windows with Python 3.12.3 and Edge 159, plus Kali Linux 2026.3. Packet Desk uses offline samples and local application sockets. Only Signal Desk used live packet capture in an isolated Kali lab.')
     c.showPage()
-    page(2,'02   /   Pause Point')
+    page(2,'01   /   Packet Desk')
+    title(668,'Follow the bytes')
+    body(635,'Ten synthetic IPv4 datagrams trace requests and replies between two documentation addresses. A Python parser checks lengths, decodes ports and renders a bounded preview. No network access is needed for analysis.')
+    flow(533,['Generate','Decode','Count labels','CSV or JSON'])
+    title(489,'Synthetic protocol distribution')
+    body(460,'Each packet counts once. DNS travels over UDP and HTTP travels over TCP. The table preserves the underlying protocol for each record.')
+    for j,(name,count) in enumerate([('TCP',3),('UDP',2),('ICMP',2),('DNS',1),('HTTP',2)]):
+        y=394-29*j
+        label(54,y,name,11,ink,True)
+        box(122,y-3,308,14,'#DBE5F0')
+        box(122,y-3,308*count/3,14,teal)
+        label(450,y,f'{count}   /   {count*10}%',11)
+    title(225,'484 bytes   /   48.4 bytes per packet')
+    body(196,'Fourteen Python tests checked known packet sizes, invalid inputs, socket behavior and shutdown. Browser downloads contained both HTTP records, 83 and 80 bytes. See E10-E21 for the dashboard and tests.')
+    body(114,'Two connected UDP sockets exchanged 19 bytes on 127.0.0.1. This receipt is separate from the packet totals. Live interface capture, stream reassembly and checksum validation are outside Task 1.')
+    c.showPage()
+    page(3,'02   /   Pause Point')
     title(668,'A decision before a click')
     body(637,'The learner compares a sender and a destination with an expected workplace domain. A legitimate in-app reminder provides a comparison. The course connects fear, urgency, authority and rewards to specific verification steps.')
     body(551,'Twilio described unauthorized access after employee deception. Cloudflare reported that physical keys helped prevent access. Together these cases illustrate the value of reporting and technical controls.')
@@ -89,7 +120,7 @@ def report():
     title(162,'Review checks')
     body(132,'Playwright checked disabled answers, repeated clicks, explanations, missed topics and reset. Desktop and mobile captures show the local module. A Firefox run on Kali remains advisable.')
     c.showPage()
-    page(3,'04   /   Signal Desk')
+    page(4,'04   /   Signal Desk')
     title(664,'What the dashboard measures')
     body(633,'The sample generator supplies labeled JSON to the same reader used for EVE. It also writes five independent PCAP files for offline engine validation. No packets leave the machine.')
     for i,row in enumerate([('Fixture','Matched SID','Live ticket'),('Reserved DNS','1000001','None'),('Marked HTTP','1000002','Open'),('Restricted HTTP GET','1000003','Open'),('Ordinary DNS and HTTP','None each','None')]):
@@ -103,21 +134,27 @@ def report():
     body(199,'Live capture processed 32 packets in 28.940 seconds with zero drops. Loopback rejected offload changes. This test covers local traffic only.')
     body(135,'Kali 2026.3 ran Suricata 8.0.8 in a loopback-only namespace. Five PCAPs matched expectations. Live EVE recorded the same three IDs, two tickets and no malformed lines. See E09 for the sequence.')
     c.showPage()
-    page(4,'Evidence and sources')
+    page(5,'Evidence   /   Tasks 2 and 4')
     title(676,'Evidence   /   Private repository')
     body(650,'Each row opens a file in the private GitHub repository. Readers need access to view these links.')
     for i,(_,req,source,outcome) in enumerate(items):
-        y=584-35*i
-        box(54,y,485,32,'#E0EFEE')
+        if i==9:
+            title(245,'Reading the evidence')
+            body(212,'E01-E05 document the course. E06-E08 use synthetic JSON or local tests. E09 records a separate Kali engine run with generated traffic.')
+            body(135,'The next page covers Task 1. Numbering preserves the identifiers already assigned to the training and monitoring evidence.')
+            c.showPage()
+            page(6,'Evidence   /   Task 1')
+        y=584-35*i if i<9 else 660-30*(i-9)
+        box(54,y,485,27,'#E0EFEE')
         label(62,y+13,f'E{i+1:02}   {req}',10,teal,True)
         label(226,y+13,outcome,10)
-        c.linkURL(links[i],(54,y,539,y+32))
-    for j,(s,url) in enumerate(zip(['Twilio   /   Employee and customer account compromise, August 2022','Cloudflare   /   Phishing response, 9 August 2022','OISF   /   Suricata 8.0.8 command line','OISF   /   Suricata 8.0.8 DNS keywords','Project evidence directory'],refs+[base+'tree/main/evidence'])):
-        y=254-j*21
+        c.linkURL(links[i],(54,y,539,y+27))
+    for j,(s,url) in enumerate(zip(['Twilio   /   Employee and customer account compromise, August 2022','Cloudflare   /   Phishing response, 9 August 2022','OISF   /   Suricata 8.0.8 command line','OISF   /   Suricata 8.0.8 DNS keywords','Python   /   Socket library','RFC 791   /   Internet Protocol','RFC 768   /   User Datagram Protocol','Project evidence directory'],refs+[base+'tree/main/evidence'])):
+        y=295-j*20
         label(54,y,s,11,teal,True)
         c.linkURL(url,(54,y-3,530,y+12))
     title(123,'Conclusion')
-    body(96,'The three rules matched controlled inputs. The two ordinary requests stayed quiet. This small test does not measure production detection rates.')
+    body(96,'The three labs demonstrate interpretation, verification and response under controlled conditions. These results do not estimate production detection rates or learner performance.')
     c.save()
 
 def check():
@@ -125,7 +162,7 @@ def check():
         assert p.exists() and p.name in [q.name for q in p.parent.iterdir()],p
         if p.parent!=Path('.'):
             exact(p.parent)
-    for folder in ['.', 'docs','evidence','task_02_phishing_awareness','task_04_network_ids']:
+    for folder in ['.', 'docs','evidence','task_01_network_sniffer','task_02_phishing_awareness','task_04_network_ids']:
         for f in Path(folder).glob('*.md'):
             for href in re.findall(r'\]\(([^)]+)\)',f.read_text(encoding='utf8')):
                 if href.startswith(('https://','http://')):

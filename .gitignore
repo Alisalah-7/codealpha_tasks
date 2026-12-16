@@ -6,6 +6,7 @@ __pycache__/
 *.pem
 *.log
 *.pcap*
+*.cap
 *.db*
 *.sqlite*
 eve*.json*

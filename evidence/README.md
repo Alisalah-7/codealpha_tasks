@@ -1,6 +1,6 @@
 # Evidence register
 
-Observed 16 December 2026. PNG states captured by python run.py evidence. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.
+Observed 16 December 2026. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.
 
 |ID|Task|Requirement|Source or state|Observed caption|File|
 |---|---|---|---|---|---|
@@ -13,3 +13,15 @@ Observed 16 December 2026. PNG states captured by python run.py evidence. TXT fi
 |E07|04|Local response|python task_04_network_ids/lab.py demo|Masked events and timestamped tickets|[02-synthetic.txt](task_04/02-synthetic.txt)|
 |E08|04|Pipeline|python run.py test|10 passed including continuous input|[03-tests.txt](task_04/03-tests.txt)|
 |E09|04|Kali validation|python3 run.py engine and bash task_04_network_ids/isolated.sh|Five replays and isolated live capture|[04-kali.txt](task_04/04-kali.txt)|
+|E10|01|Startup|Before analysis|Empty table and disabled exports|[01-startup.png](task_01/01-startup.png)|
+|E11|01|Dashboard|Analyze samples|Ten records, 484 IPv4 bytes|[02-overview.png](task_01/02-overview.png)|
+|E12|01|Packet records|Table and DNS detail|Addresses, ports and time shown|[03-packets.png](task_01/03-packets.png)|
+|E13|01|Charts|All labels|Five labels and ten time points|[04-distribution.png](task_01/04-distribution.png)|
+|E14|01|Layer sizes|HTTP request|20 + 20 + 43 = 83 bytes|[05-details.png](task_01/05-details.png)|
+|E15|01|Filter|HTTP selected|Two packets, 163 bytes|[06-filter.png](task_01/06-filter.png)|
+|E16|01|UDP receipt|Send local message|19 application bytes received|[07-loopback.png](task_01/07-loopback.png)|
+|E17|01|Statistics|After reset|Mean size 48.4 bytes|[08-summary.png](task_01/08-summary.png)|
+|E18|01|Download|JSON after CSV|Two filtered HTTP rows|[09-export.png](task_01/09-export.png)|
+|E19|01|Recovery|Injected invalid response|Retry guidance and cleared data|[10-error.png](task_01/10-error.png)|
+|E20|01|Python tests|python run.py task1-test|14 passed, no failures or skips|[11-tests.txt](task_01/11-tests.txt)|
+|E21|01|Mobile layout|390 px browser|Table scroll stays inside the page|[12-mobile.png](task_01/12-mobile.png)|

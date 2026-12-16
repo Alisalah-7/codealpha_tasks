@@ -4,13 +4,19 @@ Windows, Python 3.12.3, Playwright 1.55.0, Edge 159.0.4402.55. See the [evidence
 
 |Check|Expected|Observed|
 |---|---|---|
-|Python suite|10 successful tests|10 passed, 0 failures, 0 skipped|
+|Task 1 Python|14 tests with fixed expectations|14 passed, 0 failures, 0 skipped|
+|Task 1 browser|10 rows, 484 bytes, HTTP subset 163 bytes|Matched, including CSV and JSON downloads. Keyboard, error recovery, local receipt and mobile rendering passed|
+|Task 4 Python|10 successful tests|10 passed, 0 failures, 0 skipped|
 |Quiz paths|0 and 7 below threshold, 8 and 10 pass|4 of 4 passed with review and retry|
 |Browser smoke checks|Keyboard, details, disabled unanswered, duplicate guards, local assets, no console errors|Passed at 375 and 1200 pixel widths for captured states|
 |Synthetic dashboard|3 alerts, 2 tickets|Matched. Empty, invalid and HTML-like fields checked|
 |Continuous file follower|Wait for input then process three appends|Passed in separate worker|
 |Suricata offline|Three single matches and two quiet controls|Passed on Kali. Three exact matches and two quiet controls|
 |Live capture|Dedicated authorized interface|Passed on Kali. Isolated loopback, 32 packets, zero drops, three alerts and two tickets|
+
+## Packet analysis
+
+The local UDP demo delivered 19 application bytes between two connected loopback sockets. Those bytes are excluded from IPv4 fixture counts. No interface capture took place in Task 1. The initial UI run reported a favicon policy error. After correcting the image policy, the browser suite passed. See the [Python transcript](../evidence/task_01/11-tests.txt).
 
 ## Kali lab follow-up
 

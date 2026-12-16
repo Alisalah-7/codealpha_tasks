@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packet Desk | Controlled lab</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"><script defer src="desk.js"></script></head>
+<body><main>
+<header><strong>◈ &nbsp; PACKET DESK &nbsp; / &nbsp; 01</strong><span>LOCAL LAB &nbsp; · &nbsp; SYNTHETIC IPv4</span></header>
+<div class="bar"><h1>Packet analysis</h1><div><button id="clear">Clear</button> <button id="reset">Reset</button> <button class="primary" id="run">Analyze samples</button></div></div>
+<p id="status" role="status">Ready to analyze ten offline samples. No interface capture.</p>
+<section id="summary" class="grid" aria-label="Statistics"></section>
+<div class="grid charts"><section><h2>Protocol mix</h2><div id="mix"></div></section><section><h2>Packet timeline <small>UTC · bytes</small></h2><div id="time"></div></section></div>
+<section id="work">
+<div class="bar"><h2>Packet records</h2><div><label>Protocol <select id="filter"><option>All</option><option>TCP</option><option>UDP</option><option>ICMP</option><option>DNS</option><option>HTTP</option></select></label>
+<button id="csv">CSV ↓</button> <button id="json">JSON ↓</button></div></div>
+<div class="grid inspect"><div class="scroll" tabindex="0" aria-label="Packet table"><table><thead><tr><th>UTC</th><th>Label</th><th>Source</th><th>Destination</th><th>Bytes</th></tr></thead><tbody></tbody></table></div>
+<aside><h2>Packet details</h2><div id="details"></div></aside></div>
+<p role="status" id="notice"></p></section>
+<section id="udp"><div class="bar"><h2>UDP loopback</h2><button id="send">Send local message</button></div>
+<p>Application sockets only · 127.0.0.1 · excluded from packet statistics</p><div id="receipt" role="status"></div></section>
+</main></body></html>

@@ -1,0 +1,19 @@
+test_addresses (test_packets.Analysis.test_addresses) ... ok
+test_config (test_packets.Analysis.test_config) ... ok
+test_empty (test_packets.Analysis.test_empty) ... ok
+test_export (test_packets.Analysis.test_export) ... ok
+test_filter (test_packets.Analysis.test_filter) ... ok
+test_lengths (test_packets.Analysis.test_lengths) ... ok
+test_loopback (test_packets.Analysis.test_loopback) ... ok
+test_malformed (test_packets.Analysis.test_malformed) ... ok
+test_previews (test_packets.Analysis.test_previews) ... ok
+test_protocols (test_packets.Analysis.test_protocols) ... ok
+test_server_shutdown (test_packets.Analysis.test_server_shutdown) ... ok
+test_stats (test_packets.Analysis.test_stats) ... ok
+test_time (test_packets.Analysis.test_time) ... ok
+test_unsupported (test_packets.Analysis.test_unsupported) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.049s
+
+OK

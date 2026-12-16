@@ -1,6 +1,9 @@
 # Acceptance map
 |Origin|Requirement|Implementation / check|Evidence location|
 |---|---|---|---|
+|Brief 1|Packet structure, flow, endpoints, protocols and contents|IPv4 fixtures / parser and browser|evidence/task_01/03-packets.png and 05-details.png|
+|Brief 1|Network capture (partial)|Only application-owned UDP reception, no interface capture|evidence/task_01/07-loopback.png|
+|Additional|Filtering, exports, layout, error recovery|task1-ui and task1-test|evidence/task_01/06-filter.png through 12-mobile.png|
 |Brief 2|Email, sites, persuasion and safer habits|Lesson and detail buttons / browser|evidence/task_02/01-lesson.png and 02-signs.png|
 |Brief 2|Real cases and quiz|Case notes and ten decisions / browser|evidence/task_02/03-review.png|
 |Brief 4|IDS and alert rules|lab.yaml + lab.rules / engine|evidence/task_04/04-kali.txt|
