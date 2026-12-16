@@ -40,7 +40,7 @@ def main(action):
                  'engine':main('engine') if shutil.which('suricata') else 2,'live':2}
         for name,code in results.items():
             print(name,'SKIP' if code==2 and name in ('live','engine') else 'FAIL' if code else 'PASS')
-        print('Release incomplete. Live verification requires separate authorized observation.')
+        print('This command excludes live capture. See docs/test-results.md for the separate Kali run.')
         return 1 if any(results[k] for k in ('unit','browser','links')) or (shutil.which('suricata') and results['engine']) else 2
     sys.exit('Choose setup, lesson, demo, monitor, test, evidence, engine, report, links or verify')
 

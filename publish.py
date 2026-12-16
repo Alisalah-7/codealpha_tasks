@@ -19,13 +19,14 @@ items=[
 ('02/05-mobile.png','Responsive layout','375 px lesson','No horizontal overflow'),
 ('04/01-dashboard.png','Visualization','Synthetic dashboard','3 alerts and 2 open tickets'),
 ('04/02-synthetic.txt','Local response','python task_04_network_ids/lab.py demo','Masked events and timestamped tickets'),
-('04/03-tests.txt','Pipeline','python run.py test','10 passed including continuous input')]
+('04/03-tests.txt','Pipeline','python run.py test','10 passed including continuous input'),
+('04/04-kali.txt','Kali validation','python3 run.py engine and bash task_04_network_ids/isolated.sh','Five replays and isolated live capture')]
 paths=['evidence/task_'+row[0] for row in items]
 links=[base+'blob/main/'+p for p in paths]
 refs=re.findall(r'\((https://[^)]+)\)',Path('docs/references.md').read_text(encoding='utf8'))
 
 def report():
-    md=['# Evidence register','', 'Observed 16 December 2026. PNG states captured by python run.py evidence. TXT files contain terminal output. Engine replay and live capture evidence remain unavailable.','',
+    md=['# Evidence register','', 'Observed 16 December 2026. PNG states captured by python run.py evidence. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.','',
         '|ID|Task|Requirement|Source or state|Observed caption|File|','|---|---|---|---|---|---|']
     for i,(path,req,source,outcome) in enumerate(items):
         md.append(f'|E{i+1:02}|{path[:2]}|{req}|{source}|{outcome}|[{path[3:]}](task_{path})|')
@@ -65,13 +66,13 @@ def report():
     page(1,'Defensive security lab')
     title(667,'Executive summary')
     body(635,'Two projects explore decisions before and after a warning. A learner verifies an unexpected request. A lab analyst reviews a network policy alert and decides whether to investigate.')
-    body(560,'The browser passed four scoring paths. Ten Python tests passed. Synthetic inputs produced three incident records and two local tickets. Packet detection and live monitoring remain unverified.')
+    body(560,'The browser passed four scoring paths. Ten Python tests passed. Synthetic inputs produced three incident records and two local tickets. Suricata also matched three rules during replay and isolated live capture.')
     title(455,'02   /   Phishing awareness')
     flow(390,['Read cues','Inspect details','Decide','Review'])
     title(325,'04   /   Network monitoring')
     flow(260,['EVE JSON','Validate','Store tickets','Display'])
     title(188,'Scope and method')
-    body(156,'Local Windows review with Python 3.12.3 and Edge 159. The work used fictional exercises, two first-party incident accounts and generated lab data. No live traffic or personal credentials were collected.')
+    body(156,'Windows with Python 3.12.3 and Edge 159, plus Kali Linux 2026.3. The work used fictional exercises, two first-party incident accounts and generated lab data. Only controlled loopback traffic was captured in Kali.')
     c.showPage()
     page(2,'02   /   Pause Point')
     title(668,'A decision before a click')
@@ -90,33 +91,33 @@ def report():
     c.showPage()
     page(3,'04   /   Signal Desk')
     title(664,'What the dashboard measures')
-    body(633,'The sample generator supplies labeled JSON to the same reader used for EVE. It also writes five independent PCAP files for later engine validation. No packets leave the machine.')
-    for i,row in enumerate([('Fixture','Expected SID','Synthetic ticket'),('Reserved DNS','1000001','None'),('Marked HTTP','1000002','Open'),('Restricted HTTP GET','1000003','Open'),('Ordinary DNS and HTTP','None each','None')]):
+    body(633,'The sample generator supplies labeled JSON to the same reader used for EVE. It also writes five independent PCAP files for offline engine validation. No packets leave the machine.')
+    for i,row in enumerate([('Fixture','Matched SID','Live ticket'),('Reserved DNS','1000001','None'),('Marked HTTP','1000002','Open'),('Restricted HTTP GET','1000003','Open'),('Ordinary DNS and HTTP','None each','None')]):
         y=535-34*i
         box(54,y,485,32,ink if not i else '#E4EDF5')
         for x,s in zip([63,254,383],row):
             label(x,y+11,s,11,'#FFFFFF' if not i else ink,not i)
-    title(348,'Observed locally')
+    title(348,'Synthetic JSON and live results')
     body(318,'Ten tests covered file handling, identity, ticket creation and deterministic fixtures. A separate follower thread processed three successive writes. The dashboard displayed three synthetic alerts and two tickets.')
     title(229,'Limits and recommendations')
-    body(199,'A rule match requires context. A legacy health check can trigger a policy alert. Review priorities 1 and 2 locally. No automated blocking occurs.')
-    body(135,'Run python3 run.py engine with Suricata 8 installed. Confirm each expected count from EVE before testing continuous capture on an approved isolated interface. Drain files before rotation.')
+    body(199,'Live capture processed 32 packets in 28.940 seconds with zero drops. Loopback rejected offload changes. This test covers local traffic only.')
+    body(135,'Kali 2026.3 ran Suricata 8.0.8 in a loopback-only namespace. Five PCAPs matched expectations. Live EVE recorded the same three IDs, two tickets and no malformed lines. See E09 for the sequence.')
     c.showPage()
     page(4,'Evidence and sources')
-    title(676,'Local evidence   /   GitHub targets')
-    body(650,'Select a row to open its planned repository file. Paths were checked locally. Online availability depends on publication.')
+    title(676,'Evidence   /   Private repository')
+    body(650,'Each row opens a file in the private GitHub repository. Readers need access to view these links.')
     for i,(_,req,source,outcome) in enumerate(items):
-        y=580-40*i
-        box(54,y,485,36,'#E0EFEE')
+        y=584-35*i
+        box(54,y,485,32,'#E0EFEE')
         label(62,y+13,f'E{i+1:02}   {req}',10,teal,True)
         label(226,y+13,outcome,10)
-        c.linkURL(links[i],(54,y,539,y+36))
-    for j,(s,url) in enumerate(zip(['Twilio   /   Employee and customer account compromise, August 2022','Cloudflare   /   Phishing response, 9 August 2022','OISF   /   Suricata 8.0.1 command line','OISF   /   Suricata 8.0.1 DNS keywords','Project evidence directory'],refs+[base+'tree/main/evidence'])):
+        c.linkURL(links[i],(54,y,539,y+32))
+    for j,(s,url) in enumerate(zip(['Twilio   /   Employee and customer account compromise, August 2022','Cloudflare   /   Phishing response, 9 August 2022','OISF   /   Suricata 8.0.8 command line','OISF   /   Suricata 8.0.8 DNS keywords','Project evidence directory'],refs+[base+'tree/main/evidence'])):
         y=254-j*21
         label(54,y,s,11,teal,True)
         c.linkURL(url,(54,y-3,530,y+12))
     title(123,'Conclusion')
-    body(96,'The training and local response workflow are demonstrable. Keep engine replay and authorized live observation as separate release checks.')
+    body(96,'The three rules matched controlled inputs. The two ordinary requests stayed quiet. This small test does not measure production detection rates.')
     c.save()
 
 def check():

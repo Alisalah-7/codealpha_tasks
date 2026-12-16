@@ -5,7 +5,7 @@ Two independent defensive projects for an internship review. The lesson runs dir
 |Project|Path through the system|Local result|
 |---|---|---|
 |[02 · Pause Point](task_02_phishing_awareness/README.md)|Lesson → guided inspection → ten decisions → review|Four scoring paths checked in Edge|
-|[04 · Signal Desk](task_04_network_ids/README.md)|EVE → Python → SQLite tickets → local JSON → read-only dashboard|Three synthetic alerts, two tickets. Engine and live capture pending|
+|[04 · Signal Desk](task_04_network_ids/README.md)|EVE → Python → SQLite tickets → local JSON → read-only dashboard|Kali 2026.3 and Suricata 8.0.8 verified. Five PCAPs passed. Live loopback yielded three alerts and two tickets|
 
 ## Quick start on Kali
 
@@ -41,6 +41,10 @@ On Windows the browser script uses installed Edge when available. Verification r
 |python run.py engine|Validate Suricata configuration and compare five PCAPs to expectations|
 
 Use synthetic data only for public evidence. The lesson keeps answers in memory. The monitor stores local incident data and takes no external action. Review the [lab limits](task_04_network_ids/README.md) before any live use.
+
+## Isolated live check
+
+On a disposable Linux lab with Suricata, iproute2, util-linux and the required namespace and capture privileges, run `bash task_04_network_ids/isolated.sh`. See the [Kali console extract](evidence/task_04/04-kali.txt). The separate lab result is independent of any skips in a local Windows verification run.
 
 ## Review materials
 
