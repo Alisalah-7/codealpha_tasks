@@ -1,0 +1,43 @@
+Loan Desk | Synthetic inventory | Temporary profile
+
+$ python app.py list
+Storage unavailable. Check initialization and private access.
+Exit 1
+
+$ python app.py init
+Inventory initialized.
+Exit 0
+
+$ python app.py list
+EQ-001  |  Available
+EQ-002  |  Available
+EQ-003  |  Available
+Exit 0
+
+$ python app.py checkout EQ-001 LAB-01
+Inventory updated.
+Exit 0
+
+$ python app.py checkout EQ-001 LAB-02
+Already checked out.
+Exit 2
+
+$ python app.py list
+EQ-001  |  LAB-01
+EQ-002  |  Available
+EQ-003  |  Available
+Exit 0
+
+$ python app.py return EQ-001
+Inventory updated.
+Exit 0
+
+$ python app.py return EQ-001
+Already available.
+Exit 2
+
+$ python app.py list
+EQ-001  |  Available
+EQ-002  |  Available
+EQ-003  |  Available
+Exit 0

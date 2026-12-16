@@ -1,4 +1,4 @@
-"""Rebuild the reviewed 16 December evidence register and report."""
+"""Rebuild the reviewed 17 December evidence register and report."""
 from pathlib import Path
 import os
 import re
@@ -34,12 +34,15 @@ items += [
 ('01/10-error.png','Recovery','Injected invalid response','Retry guidance and cleared data'),
 ('01/11-tests.txt','Python tests','python run.py task1-test','14 passed, no failures or skips'),
 ('01/12-mobile.png','Mobile layout','390 px browser','Table scroll stays inside the page')]
+items += [
+('03/01-workflow.txt','Loan workflow','python run.py task3-evidence','Nine observed CLI outcomes'),
+('03/02-tests.txt','Loan tests','python run.py task3-test','18 passed after retry correction')]
 paths=['evidence/task_'+row[0] for row in items]
 links=[base+'blob/main/'+p for p in paths]
 refs=re.findall(r'\((https://[^)]+)\)',Path('docs/references.md').read_text(encoding='utf8'))
 
 def report():
-    md=['# Evidence register','', 'Observed 16 December 2026. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.','',
+    md=['# Evidence register','', 'E01–E21 observed 16 December 2026. E22–E23 observed 17 December 2026 via python run.py task3-evidence. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.','',
         '|ID|Task|Requirement|Source or state|Observed caption|File|','|---|---|---|---|---|---|']
     for i,(path,req,source,outcome) in enumerate(items):
         md.append(f'|E{i+1:02}|{path[:2]}|{req}|{source}|{outcome}|[{path[3:]}](task_{path})|')
@@ -63,10 +66,10 @@ def report():
     def page(n,title):
         box(0,0,596,842,'#F5F8FB')
         box(0,722,596,120,ink)
-        label(54,799,'CODEALPHA    /    CYBER SECURITY                                   16 DEC 2026',10,'#7CE9D0',True)
+        label(54,799,'CODEALPHA    /    CYBER SECURITY                                   17 DEC 2026',10,'#7CE9D0',True)
         label(54,752,title,27,'#FFFFFF',True)
         label(54,35,'DEFENSIVE SECURITY LAB      /      LOCAL REVIEW',9,teal,True)
-        label(505,35,f'0{n} / 06',9)
+        label(505,35,f'0{n} / 08',9)
     def title(y,s):
         label(54,y,s,16,teal,True)
     def flow(y,steps):
@@ -76,18 +79,19 @@ def report():
             label(x+8,y+16,s,10,ink,True)
             if j<3:
                 label(x+114,y+16,'>')
-    page(1,'Three defensive security labs')
+    page(1,'Four defensive security labs')
     title(670,'Executive summary')
     body(639,'From a single IPv4 packet to a network alert, these labs teach readers to inspect evidence before acting. The awareness lesson applies the same habit to unexpected messages.')
-    body(566,'All 24 Python tests passed. Two browser suites exercised the dashboards and training course. A separate Kali session verified three Suricata rules.')
+    body(566,'All 42 Python tests passed. Two browser suites exercised the dashboards and training course. A separate Kali session verified three Suricata rules.')
     for j,(name,steps) in enumerate([
         ('01   /   Packet analysis',['IPv4 samples','Parse','Filter','Export']),
         ('02   /   Phishing awareness',['Read cues','Inspect details','Decide','Review']),
+        ('03   /   Secure coding review',['Validate','Apply policy','Commit','Verify']),
         ('04   /   Network monitoring',['EVE JSON','Validate','Store tickets','Display'])]):
-        title(492-j*105,name)
-        flow(432-j*105,steps)
-    title(176,'Scope and method')
-    body(145,'Windows with Python 3.12.3 and Edge 159, plus Kali Linux 2026.3. Packet Desk uses offline samples and local application sockets. Only Signal Desk used live packet capture in an isolated Kali lab.')
+        title(503-j*86,name)
+        flow(449-j*86,steps)
+    title(156,'Scope and method')
+    body(126,'Windows with Python 3.12.3 and Edge 159, plus Kali Linux 2026.3. Packet Desk uses offline samples and local application sockets. Only Signal Desk used live packet capture in an isolated Kali lab.')
     c.showPage()
     page(2,'01   /   Packet Desk')
     title(668,'Follow the bytes')
@@ -120,7 +124,19 @@ def report():
     title(162,'Review checks')
     body(132,'Playwright checked disabled answers, repeated clicks, explanations, missed topics and reset. Desktop and mobile captures show the local module. A Firefox run on Kali remains advisable.')
     c.showPage()
-    page(4,'04   /   Signal Desk')
+    page(4,'03   /   Loan Desk')
+    title(670,'One item, one active loan')
+    body(637,'A single operator manages three synthetic equipment IDs and two borrower codes. The review traced every command from the terminal to SQLite. The local OS account defines the trust boundary.')
+    flow(531,['CLI input','Validate IDs','Check state','Write or reject'])
+    title(483,'What changed after testing')
+    body(451,'The first initialization test exposed a retry problem. Creating the final file before the schema was ready left an empty file after a simulated failure. The next initialization returned exit 1 instead of 0.')
+    body(373,'The revised flow builds and checks a temporary database first. It publishes the complete file without overwriting an existing inventory. Retry and no-overwrite checks both passed.')
+    title(286,'Observed outcomes   /   E22 and E23')
+    body(254,'All 18 tests passed on Windows with Python 3.12.3 and SQLite 3.45.1. Two concurrent checkouts produced one winner. A simulated post-write failure rolled back the change. Nine CLI outcomes were recorded.')
+    title(168,'Limits and recommendations')
+    body(136,'Keep the profile private and use synthetic codes only. Windows inherits profile permissions. Independent ACL inspection and POSIX permission tests remain pending. Revisit identity controls before sharing the register.')
+    c.showPage()
+    page(5,'04   /   Signal Desk')
     title(664,'What the dashboard measures')
     body(633,'The sample generator supplies labeled JSON to the same reader used for EVE. It also writes five independent PCAP files for offline engine validation. No packets leave the machine.')
     for i,row in enumerate([('Fixture','Matched SID','Live ticket'),('Reserved DNS','1000001','None'),('Marked HTTP','1000002','Open'),('Restricted HTTP GET','1000003','Open'),('Ordinary DNS and HTTP','None each','None')]):
@@ -134,7 +150,7 @@ def report():
     body(199,'Live capture processed 32 packets in 28.940 seconds with zero drops. Loopback rejected offload changes. This test covers local traffic only.')
     body(135,'Kali 2026.3 ran Suricata 8.0.8 in a loopback-only namespace. Five PCAPs matched expectations. Live EVE recorded the same three IDs, two tickets and no malformed lines. See E09 for the sequence.')
     c.showPage()
-    page(5,'Evidence   /   Tasks 2 and 4')
+    page(6,'Evidence   /   Tasks 2 and 4')
     title(676,'Evidence   /   Private repository')
     body(650,'Each row opens a file in the private GitHub repository. Readers need access to view these links.')
     for i,(_,req,source,outcome) in enumerate(items):
@@ -143,18 +159,26 @@ def report():
             body(212,'E01-E05 document the course. E06-E08 use synthetic JSON or local tests. E09 records a separate Kali engine run with generated traffic.')
             body(135,'The next page covers Task 1. Numbering preserves the identifiers already assigned to the training and monitoring evidence.')
             c.showPage()
-            page(6,'Evidence   /   Task 1')
-        y=584-35*i if i<9 else 660-30*(i-9)
+            page(7,'Evidence   /   Task 1')
+        if i==21:
+            title(257,'Scope of the samples')
+            body(225,'E10-E21 cover an offline dataset, local UDP delivery and browser behavior. E19 uses an intentionally invalid local response to demonstrate recovery.')
+            body(149,'The displayed UDP receipt is separate from packet totals. No live network interface was monitored for Task 1.')
+            c.showPage()
+            page(8,'Evidence   /   Task 3 and sources')
+            title(677,'Loan Desk   /   Recorded console output')
+        y=584-35*i if i<9 else 660-30*(i-9) if i<21 else 618-35*(i-21)
         box(54,y,485,27,'#E0EFEE')
         label(62,y+13,f'E{i+1:02}   {req}',10,teal,True)
         label(226,y+13,outcome,10)
         c.linkURL(links[i],(54,y,539,y+27))
-    for j,(s,url) in enumerate(zip(['Twilio   /   Employee and customer account compromise, August 2022','Cloudflare   /   Phishing response, 9 August 2022','OISF   /   Suricata 8.0.8 command line','OISF   /   Suricata 8.0.8 DNS keywords','Python   /   Socket library','RFC 791   /   Internet Protocol','RFC 768   /   User Datagram Protocol','Project evidence directory'],refs+[base+'tree/main/evidence'])):
-        y=295-j*20
+    title(523,'References and evidence directory')
+    for j,(s,url) in enumerate(zip(['Twilio   /   Employee and customer account compromise, August 2022','Cloudflare   /   Phishing response, 9 August 2022','OISF   /   Suricata 8.0.8 command line','OISF   /   Suricata 8.0.8 DNS keywords','Python   /   Socket library','RFC 791   /   Internet Protocol','RFC 768   /   User Datagram Protocol','Python   /   SQLite bindings','SQLite   /   Transactions','OWASP   /   Input validation','OWASP   /   Logging','Project evidence directory'],refs+[base+'tree/main/evidence'])):
+        y=486-j*25
         label(54,y,s,11,teal,True)
         c.linkURL(url,(54,y-3,530,y+12))
     title(123,'Conclusion')
-    body(96,'The three labs demonstrate interpretation, verification and response under controlled conditions. These results do not estimate production detection rates or learner performance.')
+    body(96,'The four labs demonstrate interpretation, verification and response under controlled conditions. These results do not estimate production detection rates or learner performance.')
     c.save()
 
 def check():
@@ -162,8 +186,8 @@ def check():
         assert p.exists() and p.name in [q.name for q in p.parent.iterdir()],p
         if p.parent!=Path('.'):
             exact(p.parent)
-    for folder in ['.', 'docs','evidence','task_01_network_sniffer','task_02_phishing_awareness','task_04_network_ids']:
-        for f in Path(folder).glob('*.md'):
+    for folder in ['.', 'docs','evidence','task_01_network_sniffer','task_02_phishing_awareness','task_03_secure_coding_review','task_04_network_ids']:
+        for f in (Path(folder).rglob('*.md') if folder.startswith('task_03') else Path(folder).glob('*.md')):
             for href in re.findall(r'\]\(([^)]+)\)',f.read_text(encoding='utf8')):
                 if href.startswith(('https://','http://')):
                     continue

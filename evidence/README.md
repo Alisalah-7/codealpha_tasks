@@ -1,6 +1,6 @@
 # Evidence register
 
-Observed 16 December 2026. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.
+E01–E21 observed 16 December 2026. E22–E23 observed 17 December 2026 via python run.py task3-evidence. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.
 
 |ID|Task|Requirement|Source or state|Observed caption|File|
 |---|---|---|---|---|---|
@@ -25,3 +25,5 @@ Observed 16 December 2026. Task 1 uses python run.py task1-evidence. Tasks 2 and
 |E19|01|Recovery|Injected invalid response|Retry guidance and cleared data|[10-error.png](task_01/10-error.png)|
 |E20|01|Python tests|python run.py task1-test|14 passed, no failures or skips|[11-tests.txt](task_01/11-tests.txt)|
 |E21|01|Mobile layout|390 px browser|Table scroll stays inside the page|[12-mobile.png](task_01/12-mobile.png)|
+|E22|03|Loan workflow|python run.py task3-evidence|Nine observed CLI outcomes|[01-workflow.txt](task_03/01-workflow.txt)|
+|E23|03|Loan tests|python run.py task3-test|18 passed after retry correction|[02-tests.txt](task_03/02-tests.txt)|

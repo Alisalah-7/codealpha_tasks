@@ -15,6 +15,13 @@ def serve(folder,port):
     return call('-m','http.server',port,'--bind','127.0.0.1','--directory',folder)
 
 def main(action):
+    if action in ('task3','task3-test','task3-demo','task3-evidence'):
+        task='task_03_secure_coding_review'
+        if action=='task3-test':
+            return subprocess.call([python,'-m','unittest','discover','-v','-s','tests'],cwd=task)
+        if action=='task3-evidence':
+            return call(task+'/evidence.py')
+        return call(task+'/app.py', *(['demo'] if action=='task3-demo' else sys.argv[2:]))
     if action.startswith('task1-'):
         folder='task_01_network_sniffer'
         job=action[6:]
@@ -46,13 +53,13 @@ def main(action):
             return serve('build/demo/web','8001')
         if action=='evidence':
             return call('browser.py','--capture')
-        results={'packets':main('task1-test'),'packet-ui':main('task1-ui'),
+        results={'loans':main('task3-test'),'packets':main('task1-test'),'packet-ui':main('task1-ui'),
                  'unit':main('test'),'browser':call('browser.py'),'links':main('links'),
                  'engine':main('engine') if shutil.which('suricata') else 2,'live':2}
         for name,code in results.items():
             print(name,'SKIP' if code==2 and name in ('live','engine') else 'FAIL' if code else 'PASS')
         print('This command excludes live capture. See docs/test-results.md for the separate Kali run.')
-        return 1 if any(results[k] for k in ('packets','packet-ui','unit','browser','links')) or (shutil.which('suricata') and results['engine']) else 2
+        return 1 if any(results[k] for k in ('loans','packets','packet-ui','unit','browser','links')) or (shutil.which('suricata') and results['engine']) else 2
     sys.exit('Choose setup, lesson, demo, monitor, test, evidence, engine, report, links or verify')
 
 if __name__=='__main__':
