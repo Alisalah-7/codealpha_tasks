@@ -1,0 +1,11 @@
+# Acceptance map
+|Origin|Requirement|Implementation / check|Evidence location|
+|---|---|---|---|
+|Brief 2|Email, sites, persuasion and safer habits|Lesson and detail buttons / browser|evidence/task_02/01-lesson.png and 02-signs.png|
+|Brief 2|Real cases and quiz|Case notes and ten decisions / browser|evidence/task_02/03-review.png|
+|Brief 4|IDS and alert rules|lab.yaml + lab.rules / engine|build/engine (pending execution)|
+|Brief 4|Continuous capture|live launcher / isolated lab only|Pending authorization|
+|Brief 4|Response and optional visualization|EVE reader / tests|evidence/task_04/01-dashboard.png|
+|Additional|Mobile, scoring, retries|browser suite|evidence/task_02/04-results.png and 05-mobile.png|
+|Additional|Rotation, replay, sanitation|unit suite|evidence/task_04/03-tests.txt|
+|Additional|Packaging and links|verify / archive review|docs/test-results.md|

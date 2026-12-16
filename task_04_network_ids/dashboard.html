@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signal desk | Lab IDS</title>
+<style>
+body{background:#0c1b27;color:#f0f6ff;font:16px/1.6 system-ui;max-width:1040px;margin:6vh auto;padding:0 5%;overflow-wrap:anywhere}
+header{letter-spacing:2px;color:#71ead1;font-weight:bold}h1{font-size:clamp(28px,5vw,48px);margin:10px 0}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px}
+article,li{background:#172e40;padding:18px;border-radius:12px;border:1px solid #2b485f}
+b{display:block;color:#71ead1;font-size:21px}ol{padding:0;list-style:none}li{margin:10px 0;white-space:pre-line}
+p{color:#bbd0e2}
+</style>
+<header>◈ SIGNAL DESK &nbsp; / &nbsp; 04</header><h1>Alert overview</h1>
+<p role="status"></p><section></section><h2>Recent events</h2><ol></ol>
+<script>
+const statusLine=document.querySelector("p"), cards=document.querySelector("section"), list=document.querySelector("ol")
+function show(data){
+ cards.replaceChildren()
+ list.replaceChildren()
+ try{
+  const rows=data.events
+  if(!Array.isArray(rows)||rows.some(e=>!Number.isInteger(e.rule)||!Number.isInteger(e.severity)))throw Error()
+  statusLine.textContent=data.label+" • "+data.status+" • Invalid lines: "+data.invalid
+  function group(key){
+   const counts=new Map()
+   rows.forEach(e=>counts.set(e[key],(counts.get(e[key])||0)+1))
+   return Array.from(counts,([k,n])=>k+" × "+n).join(" · ")||"—"
+  }
+  for(const [title,value] of [["Total alerts",rows.length],["Open tickets",rows.filter(e=>e.ticket?.status==="Open").length],["Severity",group("severity")],["Rule ID",group("rule")]]){
+   const card=document.createElement("article"), number=document.createElement("b")
+   card.textContent=title
+   number.textContent=value
+   card.append(number)
+   cards.append(card)
+  }
+  if(!rows.length)list.textContent="No alerts recorded."
+  for(const e of rows.slice(0,10)){
+   const li=document.createElement("li")
+   li.textContent=[e.time,e.rule,e.category,e.protocol,"Priority "+e.severity].join("  ·  ")+"\n"+e.source+" → "+e.destination+"  /  "+e.action+"  /  "+e.disposition+"  /  "+(e.ticket?"Ticket open":"No ticket")
+   list.append(li)
+  }
+ }catch{statusLine.textContent="Invalid snapshot"}
+}
+async function refresh(){
+ try{show(await (await fetch("events.json",{cache:"no-store"})).json())}
+ catch{show(null)}
+ setTimeout(refresh,3000)
+}
+refresh()
+</script></html>

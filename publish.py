@@ -1,0 +1,148 @@
+"""Rebuild the reviewed 16 December evidence register and report."""
+from pathlib import Path
+import os
+import re
+import sys
+from urllib.parse import unquote
+import fitz
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.utils import simpleSplit
+
+base='https://github.com/Alisalah-7/codealpha_tasks/'
+pdf=Path('report/CodeAlpha-Cybersecurity-Report.pdf')
+items=[
+('02/01-lesson.png','Recognition','Opening lesson','Sender and site guidance visible'),
+('02/02-signs.png','Interaction','Destination selected','Explanation shown on mobile'),
+('02/03-review.png','Feedback','Question nine','Incorrect answer explained'),
+('02/04-results.png','Scoring','Practice summary','8/10 passed with two review topics'),
+('02/05-mobile.png','Responsive layout','375 px lesson','No horizontal overflow'),
+('04/01-dashboard.png','Visualization','Synthetic dashboard','3 alerts and 2 open tickets'),
+('04/02-synthetic.txt','Local response','python task_04_network_ids/lab.py demo','Masked events and timestamped tickets'),
+('04/03-tests.txt','Pipeline','python run.py test','10 passed including continuous input')]
+paths=['evidence/task_'+row[0] for row in items]
+links=[base+'blob/main/'+p for p in paths]
+refs=re.findall(r'\((https://[^)]+)\)',Path('docs/references.md').read_text(encoding='utf8'))
+
+def report():
+    md=['# Evidence register','', 'Observed 16 December 2026. PNG states captured by python run.py evidence. TXT files contain terminal output. Engine replay and live capture evidence remain unavailable.','',
+        '|ID|Task|Requirement|Source or state|Observed caption|File|','|---|---|---|---|---|---|']
+    for i,(path,req,source,outcome) in enumerate(items):
+        md.append(f'|E{i+1:02}|{path[:2]}|{req}|{source}|{outcome}|[{path[3:]}](task_{path})|')
+    Path('evidence/README.md').write_text('\n'.join(md)+'\n',encoding='utf8')
+    pdf.parent.mkdir(exist_ok=True)
+    c=canvas.Canvas(str(pdf),pagesize=A4,invariant=1)
+    c.setTitle('CodeAlpha | Defensive security lab')
+    ink='#122841'
+    teal='#04685F'
+    def box(x,y,w,h,col):
+        c.setFillColor(col)
+        c.rect(x,y,w,h,fill=1,stroke=0)
+    def label(x,y,s,size=11,color=ink,bold=False):
+        c.setFillColor(color)
+        c.setFont('Helvetica-Bold' if bold else 'Helvetica',size)
+        c.drawString(x,y,s)
+    def body(y,s):
+        for line in simpleSplit(s,'Helvetica',12,478):
+            label(54,y,line,12)
+            y-=18
+    def page(n,title):
+        box(0,0,596,842,'#F5F8FB')
+        box(0,722,596,120,ink)
+        label(54,799,'CODEALPHA    /    CYBER SECURITY                                   16 DEC 2026',10,'#7CE9D0',True)
+        label(54,752,title,27,'#FFFFFF',True)
+        label(54,35,'DEFENSIVE SECURITY LAB      /      LOCAL REVIEW',9,teal,True)
+        label(505,35,f'0{n} / 04',9)
+    def title(y,s):
+        label(54,y,s,16,teal,True)
+    def flow(y,steps):
+        for j,s in enumerate(steps):
+            x=54+j*126
+            box(x,y,110,42,'#D7EEE9')
+            label(x+8,y+16,s,10,ink,True)
+            if j<3:
+                label(x+114,y+16,'>')
+    page(1,'Defensive security lab')
+    title(667,'Executive summary')
+    body(635,'Two projects explore decisions before and after a warning. A learner verifies an unexpected request. A lab analyst reviews a network policy alert and decides whether to investigate.')
+    body(560,'The browser passed four scoring paths. Ten Python tests passed. Synthetic inputs produced three incident records and two local tickets. Packet detection and live monitoring remain unverified.')
+    title(455,'02   /   Phishing awareness')
+    flow(390,['Read cues','Inspect details','Decide','Review'])
+    title(325,'04   /   Network monitoring')
+    flow(260,['EVE JSON','Validate','Store tickets','Display'])
+    title(188,'Scope and method')
+    body(156,'Local Windows review with Python 3.12.3 and Edge 159. The work used fictional exercises, two first-party incident accounts and generated lab data. No live traffic or personal credentials were collected.')
+    c.showPage()
+    page(2,'02   /   Pause Point')
+    title(668,'A decision before a click')
+    body(637,'The learner compares a sender and a destination with an expected workplace domain. A legitimate in-app reminder provides a comparison. The course connects fear, urgency, authority and rewards to specific verification steps.')
+    body(551,'Twilio described unauthorized access after employee deception. Cloudflare reported that physical keys helped prevent access. Together these cases illustrate the value of reporting and technical controls.')
+    title(454,'Automated practice runs')
+    body(425,'These are scripted choices, not learner performance data. The project sets an 80% practice threshold. Each question can earn one point.')
+    for j,n in enumerate([0,7,8,10]):
+        y=349-j*40
+        label(54,y,str(n)+'/10',12)
+        box(110,y-3,296,15,'#E0E7F2')
+        box(110,y-3,n*29.6,15,teal if n>=8 else '#526AA3')
+        label(430,y,'Passed' if n>=8 else 'Review',11)
+    title(162,'Review checks')
+    body(132,'Playwright checked disabled answers, repeated clicks, explanations, missed topics and reset. Desktop and mobile captures show the local module. A Firefox run on Kali remains advisable.')
+    c.showPage()
+    page(3,'04   /   Signal Desk')
+    title(664,'What the dashboard measures')
+    body(633,'The sample generator supplies labeled JSON to the same reader used for EVE. It also writes five independent PCAP files for later engine validation. No packets leave the machine.')
+    for i,row in enumerate([('Fixture','Expected SID','Synthetic ticket'),('Reserved DNS','1000001','None'),('Marked HTTP','1000002','Open'),('Restricted HTTP GET','1000003','Open'),('Ordinary DNS and HTTP','None each','None')]):
+        y=535-34*i
+        box(54,y,485,32,ink if not i else '#E4EDF5')
+        for x,s in zip([63,254,383],row):
+            label(x,y+11,s,11,'#FFFFFF' if not i else ink,not i)
+    title(348,'Observed locally')
+    body(318,'Ten tests covered file handling, identity, ticket creation and deterministic fixtures. A separate follower thread processed three successive writes. The dashboard displayed three synthetic alerts and two tickets.')
+    title(229,'Limits and recommendations')
+    body(199,'A rule match requires context. A legacy health check can trigger a policy alert. Review priorities 1 and 2 locally. No automated blocking occurs.')
+    body(135,'Run python3 run.py engine with Suricata 8 installed. Confirm each expected count from EVE before testing continuous capture on an approved isolated interface. Drain files before rotation.')
+    c.showPage()
+    page(4,'Evidence and sources')
+    title(676,'Local evidence   /   GitHub targets')
+    body(650,'Select a row to open its planned repository file. Paths were checked locally. Online availability depends on publication.')
+    for i,(_,req,source,outcome) in enumerate(items):
+        y=580-40*i
+        box(54,y,485,36,'#E0EFEE')
+        label(62,y+13,f'E{i+1:02}   {req}',10,teal,True)
+        label(226,y+13,outcome,10)
+        c.linkURL(links[i],(54,y,539,y+36))
+    for j,(s,url) in enumerate(zip(['Twilio   /   Employee and customer account compromise, August 2022','Cloudflare   /   Phishing response, 9 August 2022','OISF   /   Suricata 8.0.1 command line','OISF   /   Suricata 8.0.1 DNS keywords','Project evidence directory'],refs+[base+'tree/main/evidence'])):
+        y=254-j*21
+        label(54,y,s,11,teal,True)
+        c.linkURL(url,(54,y-3,530,y+12))
+    title(123,'Conclusion')
+    body(96,'The training and local response workflow are demonstrable. Keep engine replay and authorized live observation as separate release checks.')
+    c.save()
+
+def check():
+    def exact(p):
+        assert p.exists() and p.name in [q.name for q in p.parent.iterdir()],p
+        if p.parent!=Path('.'):
+            exact(p.parent)
+    for folder in ['.', 'docs','evidence','task_02_phishing_awareness','task_04_network_ids']:
+        for f in Path(folder).glob('*.md'):
+            for href in re.findall(r'\]\(([^)]+)\)',f.read_text(encoding='utf8')):
+                if href.startswith(('https://','http://')):
+                    continue
+                name,_,anchor=unquote(href).partition('#')
+                target=f.parent/name if name else f
+                exact(Path(os.path.normpath(target)))
+                if anchor:
+                    headings=re.findall('^#+ (.+)$',target.read_text(encoding='utf8'),re.M)
+                    assert anchor in [re.sub(r'[^\w -]','',h.lower()).replace(' ','-') for h in headings]
+    for path in paths:
+        exact(Path(path))
+    with fitz.open(pdf) as doc:
+        urls=[link['uri'] for page in doc for link in page.get_links()]
+        assert urls==links+refs+[base+'tree/main/evidence']
+        print('PASS Markdown paths,',len(paths),'evidence files,',len(urls),'PDF links,',len(doc),'pages')
+
+if __name__=='__main__':
+    if sys.argv[1]=='report':
+        report()
+    check()

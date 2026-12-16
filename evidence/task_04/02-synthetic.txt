@@ -1,0 +1,52 @@
+{
+  "label": "Synthetic demo \u2022 sample JSON",
+  "status": "Reading EVE",
+  "invalid": 0,
+  "events": [
+    {
+      "time": "2026-01-01T12:00:04+00:00",
+      "rule": 1000003,
+      "severity": 2,
+      "category": "Synthetic policy",
+      "protocol": "TCP",
+      "source": "192.0.2.0/24",
+      "destination": "198.51.100.0/24",
+      "action": "allowed",
+      "disposition": "Unknown",
+      "ticket": {
+        "status": "Open",
+        "created": "2026-12-16T10:54:18.163103+00:00",
+        "reason": "Priority 1 or 2",
+        "followup": "Check rule context and approved lab activity before escalation."
+      }
+    },
+    {
+      "time": "2026-01-01T12:00:02+00:00",
+      "rule": 1000002,
+      "severity": 2,
+      "category": "Synthetic http",
+      "protocol": "TCP",
+      "source": "192.0.2.0/24",
+      "destination": "198.51.100.0/24",
+      "action": "allowed",
+      "disposition": "Unknown",
+      "ticket": {
+        "status": "Open",
+        "created": "2026-12-16T10:54:18.163103+00:00",
+        "reason": "Priority 1 or 2",
+        "followup": "Check rule context and approved lab activity before escalation."
+      }
+    },
+    {
+      "time": "2026-01-01T12:00:00+00:00",
+      "rule": 1000001,
+      "severity": 3,
+      "category": "Synthetic dns",
+      "protocol": "UDP",
+      "source": "192.0.2.0/24",
+      "destination": "198.51.100.0/24",
+      "action": "allowed",
+      "disposition": "Unknown"
+    }
+  ]
+}

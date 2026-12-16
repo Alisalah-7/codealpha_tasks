@@ -1,0 +1,15 @@
+test_continuous (test_lab.Pipeline.test_continuous) ... ok
+test_deterministic (test_lab.Pipeline.test_deterministic) ... ok
+test_identity (test_lab.Pipeline.test_identity) ... ok
+test_invalid (test_lab.Pipeline.test_invalid) ... ok
+test_missing (test_lab.Pipeline.test_missing) ... ok
+test_no_alert (test_lab.Pipeline.test_no_alert) ... ok
+test_partial (test_lab.Pipeline.test_partial) ... ok
+test_restart (test_lab.Pipeline.test_restart) ... ok
+test_rotation (test_lab.Pipeline.test_rotation) ... ok
+test_tickets (test_lab.Pipeline.test_tickets) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.626s
+
+OK
