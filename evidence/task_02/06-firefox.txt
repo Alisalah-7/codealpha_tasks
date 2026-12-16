@@ -1,0 +1,9 @@
+Windows | CODEALPHA_BROWSER=firefox | task1-ui and browser.py
+Browser firefox 141.0
+PASS dashboard: startup, keyboard, records, charts, details, filtering, UDP, exports, clear, reset, invalid response, mobile
+firefox 141.0
+PASS score, review, duplicate click, reset 8
+PASS score, review, duplicate click, reset 7
+PASS score, review, duplicate click, reset 0
+PASS score, review, duplicate click, reset 10
+PASS keyboard, exercise, mobile, desktop, local assets, dashboard and console

@@ -24,7 +24,7 @@ def main():
         env = dict(os.environ, USERPROFILE=home, HOME=home)
         run(['-c', 'from pathlib import Path; import sys; sys.exit(Path.home()!=Path(sys.argv[1]))',home],env)
         commands = [('list',1), ('init',0), ('list',0), ('checkout EQ-001 LAB-01',0),
-                    ('checkout EQ-001 LAB-02',2), ('list',0), ('return EQ-001',0),
+                    ('checkout EQ-001 LAB-02',2), ('list',0), ('availability',0), ('return EQ-001',0),
                     ('return EQ-001',2), ('list',0)]
         transcript = ['Loan Desk | Synthetic inventory | Temporary profile']
         for command, code in commands:

@@ -25,6 +25,8 @@ def main(action):
     if action.startswith('task1-'):
         folder='task_01_network_sniffer'
         job=action[6:]
+        if job=='isolated':
+            return call(folder+'/isolated.py')
         if job=='test':
             return subprocess.call([python,'-m','unittest','discover','-v','-s','tests'],cwd=folder)
         if job in ('ui','evidence'):

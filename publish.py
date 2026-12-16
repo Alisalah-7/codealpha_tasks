@@ -32,21 +32,25 @@ items += [
 ('01/08-summary.png','Statistics','After reset','Mean size 48.4 bytes'),
 ('01/09-export.png','Download','JSON after CSV','Two filtered HTTP rows'),
 ('01/10-error.png','Recovery','Injected invalid response','Retry guidance and cleared data'),
-('01/11-tests.txt','Python tests','python run.py task1-test','14 passed, no failures or skips'),
+('01/11-tests.txt','Python tests','python run.py task1-test','16 passed, no failures or skips'),
 ('01/12-mobile.png','Mobile layout','390 px browser','Table scroll stays inside the page')]
 items += [
-('03/01-workflow.txt','Loan workflow','python run.py task3-evidence','Nine observed CLI outcomes'),
-('03/02-tests.txt','Loan tests','python run.py task3-test','18 passed after retry correction')]
+('03/01-workflow.txt','Loan workflow','python run.py task3-evidence','Ten observed CLI outcomes'),
+('03/02-tests.txt','Loan tests','python run.py task3-test','19 passed including privacy and retry'),
+('01/13-kali.txt','IPv4 capture','python3 run.py task1-isolated','One 47-byte packet matched UDP delivery'),
+('03/03-kali.txt','POSIX storage','python3 run.py task3-test','19 passed as UID 65534'),
+('03/04-windows.txt','Windows ACL','python task_03_secure_coding_review/check_acl.py','Temporary profile folder and file passed'),
+('02/06-firefox.txt','Firefox 141','task1-ui and browser.py','Both browser suites passed on Windows')]
 paths=['evidence/task_'+row[0] for row in items]
 links=[base+'blob/main/'+p for p in paths]
 refs=re.findall(r'\((https://[^)]+)\)',Path('docs/references.md').read_text(encoding='utf8'))
 
 def report():
-    md=['# Evidence register','', 'E01–E21 observed 16 December 2026. E22–E23 observed 17 December 2026 via python run.py task3-evidence. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.','',
+    md=['# Evidence register','', '16–17 December 2026, Baku time. E22–E23 use python run.py task3-evidence. E24–E25 contain selected Kali console lines. E26 covers a standard temporary profile. E27 uses CODEALPHA_BROWSER=firefox. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.','',
         '|ID|Task|Requirement|Source or state|Observed caption|File|','|---|---|---|---|---|---|']
     for i,(path,req,source,outcome) in enumerate(items):
         md.append(f'|E{i+1:02}|{path[:2]}|{req}|{source}|{outcome}|[{path[3:]}](task_{path})|')
-    Path('evidence/README.md').write_text('\n'.join(md)+'\n',encoding='utf8')
+    Path('evidence/README.md').write_text('\n'.join(md)+'\n',encoding='utf8',newline='\n')
     pdf.parent.mkdir(exist_ok=True)
     c=canvas.Canvas(str(pdf),pagesize=A4,invariant=1)
     c.setTitle('CodeAlpha | Defensive security lab')
@@ -82,7 +86,7 @@ def report():
     page(1,'Four defensive security labs')
     title(670,'Executive summary')
     body(639,'From a single IPv4 packet to a network alert, these labs teach readers to inspect evidence before acting. The awareness lesson applies the same habit to unexpected messages.')
-    body(566,'All 42 Python tests passed. Two browser suites exercised the dashboards and training course. A separate Kali session verified three Suricata rules.')
+    body(566,'All 45 Python tests passed. Two browser suites exercised the dashboards and training course. A separate Kali session verified three Suricata rules.')
     for j,(name,steps) in enumerate([
         ('01   /   Packet analysis',['IPv4 samples','Parse','Filter','Export']),
         ('02   /   Phishing awareness',['Read cues','Inspect details','Decide','Review']),
@@ -91,7 +95,7 @@ def report():
         title(503-j*86,name)
         flow(449-j*86,steps)
     title(156,'Scope and method')
-    body(126,'Windows with Python 3.12.3 and Edge 159, plus Kali Linux 2026.3. Packet Desk uses offline samples and local application sockets. Only Signal Desk used live packet capture in an isolated Kali lab.')
+    body(126,'Windows ran Python 3.12.3, Edge 159 and Firefox 141. Packet Desk and Signal Desk each captured their own generated traffic on isolated Kali loopback interfaces. Loan Desk ran on both systems.')
     c.showPage()
     page(2,'01   /   Packet Desk')
     title(668,'Follow the bytes')
@@ -106,8 +110,8 @@ def report():
         box(122,y-3,308*count/3,14,teal)
         label(450,y,f'{count}   /   {count*10}%',11)
     title(225,'484 bytes   /   48.4 bytes per packet')
-    body(196,'Fourteen Python tests checked known packet sizes, invalid inputs, socket behavior and shutdown. Browser downloads contained both HTTP records, 83 and 80 bytes. See E10-E21 for the dashboard and tests.')
-    body(114,'Two connected UDP sockets exchanged 19 bytes on 127.0.0.1. This receipt is separate from the packet totals. Live interface capture, stream reassembly and checksum validation are outside Task 1.')
+    body(196,'Sixteen Python tests checked known packet sizes, invalid inputs, socket behavior and shutdown. Browser downloads contained both HTTP records, 83 and 80 bytes. See E10-E21 for the dashboard and tests.')
+    body(114,'E24 captured one live IPv4 packet on isolated Kali loopback. Its 20-byte IP header and 8-byte UDP header enclosed the same 19 bytes delivered to the receiver. The 47 bytes stay outside the offline totals.')
     c.showPage()
     page(3,'02   /   Pause Point')
     title(668,'A decision before a click')
@@ -122,7 +126,7 @@ def report():
         box(110,y-3,n*29.6,15,teal if n>=8 else '#526AA3')
         label(430,y,'Passed' if n>=8 else 'Review',11)
     title(162,'Review checks')
-    body(132,'Playwright checked disabled answers, repeated clicks, explanations, missed topics and reset. Desktop and mobile captures show the local module. A Firefox run on Kali remains advisable.')
+    body(132,'Playwright checked disabled answers, repeated clicks, explanations, missed topics and reset. Desktop and mobile captures show the local module. Both Edge and Firefox passed on Windows.')
     c.showPage()
     page(4,'03   /   Loan Desk')
     title(670,'One item, one active loan')
@@ -131,10 +135,10 @@ def report():
     title(483,'What changed after testing')
     body(451,'The first initialization test exposed a retry problem. Creating the final file before the schema was ready left an empty file after a simulated failure. The next initialization returned exit 1 instead of 0.')
     body(373,'The revised flow builds and checks a temporary database first. It publishes the complete file without overwriting an existing inventory. Retry and no-overwrite checks both passed.')
-    title(286,'Observed outcomes   /   E22 and E23')
-    body(254,'All 18 tests passed on Windows with Python 3.12.3 and SQLite 3.45.1. Two concurrent checkouts produced one winner. A simulated post-write failure rolled back the change. Nine CLI outcomes were recorded.')
+    title(286,'Privacy and storage   /   E22, E23, E25 and E26')
+    body(254,'The detailed list includes borrower codes. For status summaries the new availability view hides them while preserving loan state. Ten CLI outcomes and 19 tests on each platform verified the changes.')
     title(168,'Limits and recommendations')
-    body(136,'Keep the profile private and use synthetic codes only. Windows inherits profile permissions. Independent ACL inspection and POSIX permission tests remain pending. Revisit identity controls before sharing the register.')
+    body(136,'Kali refused shared storage. Windows ACL checks passed in an ordinary temporary profile. A separate sandbox had an extra grant. Check permissions for each profile and keep the register single-user.')
     c.showPage()
     page(5,'04   /   Signal Desk')
     title(664,'What the dashboard measures')
@@ -147,7 +151,7 @@ def report():
     title(348,'Synthetic JSON and live results')
     body(318,'Ten tests covered file handling, identity, ticket creation and deterministic fixtures. A separate follower thread processed three successive writes. The dashboard displayed three synthetic alerts and two tickets.')
     title(229,'Limits and recommendations')
-    body(199,'Live capture processed 32 packets in 28.940 seconds with zero drops. Loopback rejected offload changes. This test covers local traffic only.')
+    body(199,'Both live runs processed 32 packets with zero drops in 28.940 and 21.581 seconds respectively. Loopback rejected offload changes. Only local traffic was tested.')
     body(135,'Kali 2026.3 ran Suricata 8.0.8 in a loopback-only namespace. Five PCAPs matched expectations. Live EVE recorded the same three IDs, two tickets and no malformed lines. See E09 for the sequence.')
     c.showPage()
     page(6,'Evidence   /   Tasks 2 and 4')
@@ -163,18 +167,18 @@ def report():
         if i==21:
             title(257,'Scope of the samples')
             body(225,'E10-E21 cover an offline dataset, local UDP delivery and browser behavior. E19 uses an intentionally invalid local response to demonstrate recovery.')
-            body(149,'The displayed UDP receipt is separate from packet totals. No live network interface was monitored for Task 1.')
+            body(149,'The displayed UDP receipt is separate from packet totals. See E24 on page 8 for the independent live interface check.')
             c.showPage()
-            page(8,'Evidence   /   Task 3 and sources')
-            title(677,'Loan Desk   /   Recorded console output')
-        y=584-35*i if i<9 else 660-30*(i-9) if i<21 else 618-35*(i-21)
+            page(8,'Evidence   /   Tests and sources')
+            title(677,'Loan Desk and cross-platform verification')
+        y=584-35*i if i<9 else 660-30*(i-9) if i<21 else 623-32*(i-21)
         box(54,y,485,27,'#E0EFEE')
         label(62,y+13,f'E{i+1:02}   {req}',10,teal,True)
         label(226,y+13,outcome,10)
         c.linkURL(links[i],(54,y,539,y+27))
-    title(523,'References and evidence directory')
+    title(422,'References and evidence directory')
     for j,(s,url) in enumerate(zip(['Twilio   /   Employee and customer account compromise, August 2022','Cloudflare   /   Phishing response, 9 August 2022','OISF   /   Suricata 8.0.8 command line','OISF   /   Suricata 8.0.8 DNS keywords','Python   /   Socket library','RFC 791   /   Internet Protocol','RFC 768   /   User Datagram Protocol','Python   /   SQLite bindings','SQLite   /   Transactions','OWASP   /   Input validation','OWASP   /   Logging','Project evidence directory'],refs+[base+'tree/main/evidence'])):
-        y=486-j*25
+        y=393-j*21
         label(54,y,s,11,teal,True)
         c.linkURL(url,(54,y-3,530,y+12))
     title(123,'Conclusion')

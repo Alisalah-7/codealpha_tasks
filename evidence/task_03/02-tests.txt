@@ -1,4 +1,5 @@
 Windows | Python 3.12.3 | SQLite 3.45.1
+test_availability_privacy (test_loans.Loans.test_availability_privacy) ... ok
 test_bad_ids (test_loans.Loans.test_bad_ids) ... ok
 test_competing_checkouts (test_loans.Loans.test_competing_checkouts) ... ok
 test_constraints (test_loans.Loans.test_constraints) ... ok
@@ -19,6 +20,6 @@ test_storage_errors (test_loans.Loans.test_storage_errors) ... ok
 test_wrong_file_type (test_loans.Loans.test_wrong_file_type) ... ok
 
 ----------------------------------------------------------------------
-Ran 18 tests in 0.289s
+Ran 19 tests in 0.859s
 
 OK

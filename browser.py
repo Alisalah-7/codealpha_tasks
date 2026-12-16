@@ -23,7 +23,7 @@ errors=[]
 
 with sync_playwright() as pw:
     edge=Path(os.environ.get('ProgramFiles(x86)', '.'))/'Microsoft/Edge/Application/msedge.exe'
-    browser=pw.chromium.launch(channel='msedge') if edge.exists() else pw.firefox.launch()
+    browser=pw.chromium.launch(channel='msedge') if edge.exists() and os.environ.get('CODEALPHA_BROWSER') != 'firefox' else pw.firefox.launch()
     print(browser.browser_type.name,browser.version)
     page=browser.new_page(viewport=dict(width=1200,height=900))
     page.on('pageerror',lambda err:errors.append(str(err)))

@@ -1,3 +1,5 @@
+test_fixed_packet (test_isolated.CaptureContract.test_fixed_packet) ... ok
+test_reject_mismatch (test_isolated.CaptureContract.test_reject_mismatch) ... ok
 test_addresses (test_packets.Analysis.test_addresses) ... ok
 test_config (test_packets.Analysis.test_config) ... ok
 test_empty (test_packets.Analysis.test_empty) ... ok
@@ -14,6 +16,6 @@ test_time (test_packets.Analysis.test_time) ... ok
 test_unsupported (test_packets.Analysis.test_unsupported) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.049s
+Ran 16 tests in 0.553s
 
 OK

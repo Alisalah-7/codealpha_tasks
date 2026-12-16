@@ -28,6 +28,12 @@ EQ-002  |  Available
 EQ-003  |  Available
 Exit 0
 
+$ python app.py availability
+EQ-001  |  On loan
+EQ-002  |  Available
+EQ-003  |  Available
+Exit 0
+
 $ python app.py return EQ-001
 Inventory updated.
 Exit 0

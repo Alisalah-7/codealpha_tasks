@@ -32,6 +32,16 @@ class Loans(unittest.TestCase):
         self.assertEqual(self.cli('list')[0], 1)
         self.assertFalse(self.path.parent.exists())
 
+    def test_availability_privacy(self):
+        storage.initialize(self.home)
+        storage.change(self.home, 'checkout', 'EQ-001', 'LAB-01')
+        code, out, err = self.cli('availability')
+        self.assertEqual((code, err), (0, ''))
+        self.assertIn('EQ-001  |  On loan', out)
+        self.assertEqual(out.count('Available'), 2)
+        self.assertNotIn('LAB-', out)
+        self.assertIn('LAB-01', self.cli('list')[1])
+
     def test_init_once(self):
         self.assertEqual(self.cli('init')[0], 0)
         self.cli('checkout','EQ-003','LAB-01')
@@ -137,6 +147,12 @@ class Loans(unittest.TestCase):
         self.assertEqual(list(self.path.parent.iterdir()),[self.path])
         if os.name == 'posix':
             self.assertFalse(self.path.stat().st_mode & 0o077)
+            self.assertEqual(self.path.stat().st_uid, os.getuid())
+            self.assertEqual(self.path.parent.stat().st_uid, os.getuid())
+            self.path.chmod(0o640)
+            self.assertEqual(self.cli('list')[0], 1)
+            self.path.chmod(0o600)
+            self.assertEqual(self.cli('list')[0], 0)
             self.path.parent.chmod(0o755)
             self.assertEqual(self.cli('list')[0],1)
 

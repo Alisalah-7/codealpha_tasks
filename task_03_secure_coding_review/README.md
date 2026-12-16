@@ -18,6 +18,7 @@ The demo uses a temporary inventory. Evidence generation uses a separate disposa
 python3 run.py task3 init
 python3 run.py task3 list
 python3 run.py task3 checkout EQ-001 LAB-01
+python3 run.py task3 availability
 python3 run.py task3 list
 python3 run.py task3 return EQ-001
 ```
@@ -34,7 +35,7 @@ flowchart LR
     D --> E[Validated output]
 ```
 
-List uses a separate read-only path. No credentials or real names are accepted. Commands can remain in shell history, so use synthetic IDs only. See [source notes](src/README.md) and [test notes](tests/README.md).
+Use `availability` to show item status without borrower codes. Both it and `list` open the database read-only. No credentials or real names are accepted. Commands can remain in shell history, so use synthetic IDs only. See [source notes](src/README.md) and [test notes](tests/README.md).
 
 ## CodeAlpha M1 requirements
 - [x] Select a programming language and application. See the [scope](docs/scope.md).
@@ -47,4 +48,4 @@ List uses a separate read-only path. No credentials or real names are accepted. 
 - [x] Run isolated regression tests and record actual outcomes.
 - [x] Prepare a review summary using the [methodology](docs/review-methodology.md), including limitations and any unverified items.
 
-The checklist distinguishes host-tested behavior from platform checks still pending.
+On Windows, run `python task_03_secure_coding_review/check_acl.py` from the project root. The probe creates a temporary inventory and checks both allow lists against the user, SYSTEM and Administrators. It stops on unexpected grants and makes no changes to existing permissions. Results depend on the profile. See [the Windows transcript](../evidence/task_03/04-windows.txt).

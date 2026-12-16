@@ -1,6 +1,6 @@
 # Evidence register
 
-E01–E21 observed 16 December 2026. E22–E23 observed 17 December 2026 via python run.py task3-evidence. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.
+16–17 December 2026, Baku time. E22–E23 use python run.py task3-evidence. E24–E25 contain selected Kali console lines. E26 covers a standard temporary profile. E27 uses CODEALPHA_BROWSER=firefox. Task 1 uses python run.py task1-evidence. Tasks 2 and 4 use python run.py evidence for PNGs. TXT files contain terminal output. E09 contains selected guest console lines. Test traffic was synthetic.
 
 |ID|Task|Requirement|Source or state|Observed caption|File|
 |---|---|---|---|---|---|
@@ -23,7 +23,11 @@ E01–E21 observed 16 December 2026. E22–E23 observed 17 December 2026 via pyt
 |E17|01|Statistics|After reset|Mean size 48.4 bytes|[08-summary.png](task_01/08-summary.png)|
 |E18|01|Download|JSON after CSV|Two filtered HTTP rows|[09-export.png](task_01/09-export.png)|
 |E19|01|Recovery|Injected invalid response|Retry guidance and cleared data|[10-error.png](task_01/10-error.png)|
-|E20|01|Python tests|python run.py task1-test|14 passed, no failures or skips|[11-tests.txt](task_01/11-tests.txt)|
+|E20|01|Python tests|python run.py task1-test|16 passed, no failures or skips|[11-tests.txt](task_01/11-tests.txt)|
 |E21|01|Mobile layout|390 px browser|Table scroll stays inside the page|[12-mobile.png](task_01/12-mobile.png)|
-|E22|03|Loan workflow|python run.py task3-evidence|Nine observed CLI outcomes|[01-workflow.txt](task_03/01-workflow.txt)|
-|E23|03|Loan tests|python run.py task3-test|18 passed after retry correction|[02-tests.txt](task_03/02-tests.txt)|
+|E22|03|Loan workflow|python run.py task3-evidence|Ten observed CLI outcomes|[01-workflow.txt](task_03/01-workflow.txt)|
+|E23|03|Loan tests|python run.py task3-test|19 passed including privacy and retry|[02-tests.txt](task_03/02-tests.txt)|
+|E24|01|IPv4 capture|python3 run.py task1-isolated|One 47-byte packet matched UDP delivery|[13-kali.txt](task_01/13-kali.txt)|
+|E25|03|POSIX storage|python3 run.py task3-test|19 passed as UID 65534|[03-kali.txt](task_03/03-kali.txt)|
+|E26|03|Windows ACL|python task_03_secure_coding_review/check_acl.py|Temporary profile folder and file passed|[04-windows.txt](task_03/04-windows.txt)|
+|E27|02|Firefox 141|task1-ui and browser.py|Both browser suites passed on Windows|[06-firefox.txt](task_02/06-firefox.txt)|

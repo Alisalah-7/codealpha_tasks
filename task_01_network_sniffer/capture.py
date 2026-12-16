@@ -16,7 +16,7 @@ OUT = HERE.parent/'evidence/task_01'
 def check(http, pw):
     base = f'http://127.0.0.1:{http.server_port}'
     edge = Path(os.environ.get('ProgramFiles(x86)', '.'))/'Microsoft/Edge/Application/msedge.exe'
-    browser = pw.chromium.launch(channel='msedge') if edge.exists() else pw.firefox.launch()
+    browser = pw.chromium.launch(channel='msedge') if edge.exists() and os.environ.get('CODEALPHA_BROWSER') != 'firefox' else pw.firefox.launch()
     print('Browser', browser.browser_type.name, browser.version)
     page = browser.new_page(viewport=dict(width=1340,height=960))
     errors = []

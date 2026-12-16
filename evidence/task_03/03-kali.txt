@@ -1,0 +1,26 @@
+Selected Kali console output | Python 3.14.7 | python3 run.py task3-test
+UID 65534
+test_availability_privacy (test_loans.Loans.test_availability_privacy) ... ok
+test_bad_ids (test_loans.Loans.test_bad_ids) ... ok
+test_competing_checkouts (test_loans.Loans.test_competing_checkouts) ... ok
+test_constraints (test_loans.Loans.test_constraints) ... ok
+test_demo_isolation (test_loans.Loans.test_demo_isolation) ... ok
+test_duplicate (test_loans.Loans.test_duplicate) ... ok
+test_init_once (test_loans.Loans.test_init_once) ... ok
+test_init_retry (test_loans.Loans.test_init_retry) ... ok
+test_interrupt (test_loans.Loans.test_interrupt) ... ok
+test_list_without_init (test_loans.Loans.test_list_without_init) ... ok
+test_output_privacy (test_loans.Loans.test_output_privacy) ... ok
+test_partial_inventory (test_loans.Loans.test_partial_inventory) ... ok
+test_policy (test_loans.Loans.test_policy) ... ok
+test_private_storage (test_loans.Loans.test_private_storage) ... ok
+test_read_only (test_loans.Loans.test_read_only) ... ok
+test_rollback (test_loans.Loans.test_rollback) ... ok
+test_round_trip (test_loans.Loans.test_round_trip) ... ok
+test_storage_errors (test_loans.Loans.test_storage_errors) ... ok
+test_wrong_file_type (test_loans.Loans.test_wrong_file_type) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.112s
+
+OK

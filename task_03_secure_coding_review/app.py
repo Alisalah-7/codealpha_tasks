@@ -17,7 +17,7 @@ class Parser(argparse.ArgumentParser):
 def parser():
     cli = Parser(prog='loan-desk', allow_abbrev=False, description='Synthetic equipment loans')
     commands = cli.add_subparsers(dest='action', required=True)
-    for name in ('init', 'list', 'demo'):
+    for name in ('init', 'list', 'availability', 'demo'):
         commands.add_parser(name)
     checkout = commands.add_parser('checkout')
     checkout.add_argument('item')
@@ -26,9 +26,10 @@ def parser():
     return cli
 
 
-def display(home):
+def display(home, *, availability=False):
     for item, borrower in storage.inventory(home).items():
-        print(item, borrower or 'Available', sep='  |  ')
+        status = 'On loan' if availability and borrower else borrower
+        print(item, status or 'Available', sep='  |  ')
 
 
 def demo():
@@ -61,8 +62,8 @@ def main(argv=None, home=None):
             if args.action == 'init':
                 storage.initialize(home)
                 print('Inventory initialized.')
-            elif args.action == 'list':
-                display(home)
+            elif args.action in ('list', 'availability'):
+                display(home, availability=args.action == 'availability')
             else:
                 storage.change(home, args.action, args.item, getattr(args, 'borrower', None))
                 print('Inventory updated.')

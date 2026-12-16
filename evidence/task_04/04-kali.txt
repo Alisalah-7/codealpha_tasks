@@ -28,3 +28,34 @@ Info: pcap: lo: packets 32, bytes 2441
 Notice: device: lo: packets: 32, drops: 0 (0.00%), invalid chksum: 0
 Live EVE IDs [1000001, 1000002, 1000003] tickets 2 invalid 0
 PASS isolated live capture
+
+17 December 2026 (Baku) | Kali 2026.3 | Selected serial console lines
+Synthetic PCAP replay and separate live synthetic loopback traffic.
+Color codes, repeated diagnostics and unrelated boot lines omitted.
+
+PRETTY_NAME="Kali GNU/Linux Rolling"
+VERSION_ID="2026.3"
+This is Suricata version 8.0.8 RELEASE
+Info: detect: 1 rule files processed. 3 rules successfully loaded, 0 rules failed, 0 rules skipped
+Notice: suricata: Configuration provided was successfully loaded. Exiting.
+dns expected [1000001] observed [1000001]
+ordinary-dns expected [] observed []
+http expected [1000002] observed [1000002]
+ordinary-http expected [] observed []
+policy expected [1000003] observed [1000003]
+Isolation verified: separate namespace, only lo, no default route, local destinations
+Warning: ioctl: lo: failed to set SIOCETHTOOL ioctl: Operation not supported
+Notice: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+quiet cumulative []
+ordinary DNS cumulative []
+ordinary HTTP cumulative []
+DNS indicator cumulative [1000001]
+marked HTTP cumulative [1000001, 1000002]
+policy GET cumulative [1000001, 1000002, 1000003]
+quiet after cumulative [1000001, 1000002, 1000003]
+Notice: suricata: Signal Received.  Stopping engine.
+Info: suricata: time elapsed 21.581s
+Info: pcap: lo: packets 32, bytes 2441
+Notice: device: lo: packets: 32, drops: 0 (0.00%), invalid chksum: 0
+Live EVE IDs [1000001, 1000002, 1000003] tickets 2 invalid 0
+PASS isolated live capture

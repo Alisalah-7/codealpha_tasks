@@ -1,0 +1,2 @@
+PASS .codealpha-loans | user grant present | only user, SYSTEM or Administrators allowed
+PASS .codealpha-loans/inventory.db | user grant present | only user, SYSTEM or Administrators allowed

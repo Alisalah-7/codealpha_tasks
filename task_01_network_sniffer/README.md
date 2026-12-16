@@ -6,7 +6,7 @@ Explore a packet one layer at a time. Compare the direction of a request and its
 ![Packet Desk overview](../evidence/task_01/02-overview.png)
 
 ## Run locally
-Use Python 3.11+ from the repository root. The runtime needs no packages, network access or administrator privileges. The [runtime requirements](requirements.txt) file documents this. Browser automation uses the optional [root setup](../README.md).
+Use Python 3.11+ from the repository root. The offline mode needs no packages, network access or administrator privileges. The [runtime requirements](requirements.txt) file documents this. Browser automation uses the optional [root setup](../README.md).
 
 ```bash
 python3 run.py task1-setup
@@ -38,6 +38,9 @@ flowchart LR
   F --> E[JSON or CSV]
   T[Local UDP sender] --> U[Connected receiver]
   U --> A[Separate receipt]
+  L[Isolated Linux loopback] --> C[One IPv4 packet]
+  C --> P
+  P --> V[Compare with UDP delivery]
 ```
 
 |Path|Role|
@@ -45,6 +48,7 @@ flowchart LR
 |fixtures/generate.py|Constructs fixed binary IPv4 datagrams with standard-library struct and ipaddress|
 |src/parse.py|Validates header boundaries, normalizes timestamps and produces printable previews|
 |src/stats.py and src/storage.py|Filter, count, validate settings and serialize results|
+|isolated.py|Separate Linux capture and delivery comparison|
 |src/loop.py|Application-owned UDP sockets|
 |app.py and config/|CLI, settings and local HTTP server with explicit routes|
 |dashboard/|Offline HTML, CSS and JavaScript|
@@ -62,15 +66,21 @@ The dashboard and CLI regenerate the same samples in memory. The fixtures comman
 |DNS|1|A fixed lab.example address query carried by UDP|
 |HTTP|2|Request and response start lines carried by TCP|
 
-Each packet gets one display label. The transport field preserves the underlying layer, so counting by transport instead gives 5 TCP, 3 UDP and 2 ICMP. Length includes the IPv4 header and excludes link-layer framing. Previews are abbreviated interpretations. The synthetic generator is the only packet source.
+Each packet gets one display label. The transport field preserves the underlying layer, so counting by transport instead gives 5 TCP, 3 UDP and 2 ICMP. Length includes the IPv4 header and excludes link-layer framing. Previews are abbreviated interpretations. The dashboard uses only generated samples.
 
 ## Validation
 Run `python3 run.py task1-test` for the standard-library suite. After browser setup, run `python3 run.py task1-ui` for checks only or `python3 run.py task1-evidence` to refresh the captures. Run `python3 run.py report` after reviewing the results and updating the manifest in publish.py as needed.
 
-The recorded run passed 14 Python tests with zero failures or skips. Tests use independently specified lengths, timestamps, ports, labels and totals. The Edge browser run checked keyboard operation, statistics against rows, filtered downloads, error recovery, UDP, clear/reset and a 390-pixel viewport. The error screenshot uses an intentionally invalid local response. See [E10–E21](../evidence/README.md) and [test results](../docs/test-results.md).
+The recorded run passed 16 Python tests with zero failures or skips. Tests use independently specified lengths, timestamps, ports, labels and totals. The Edge browser run checked keyboard operation, statistics against rows, filtered downloads, error recovery, UDP, clear/reset and a 390-pixel viewport. The error screenshot uses an intentionally invalid local response. See [E10–E21](../evidence/README.md) and [test results](../docs/test-results.md).
 
 ## Scope and privacy
 
-Offline parsing covers generated, unfragmented IPv4 datagrams with 20-byte IPv4 headers. The parser checks lengths but does not validate checksums, reassemble streams or implement general application decoders. No imported captures, credentials, arbitrary message input or interface monitoring are supported. The socket demo receives application bytes only. The internship brief's live packet capture objective therefore remains partial. Task 4 has its own separate isolated capture evidence. Keep the server local and stop it after use.
+Offline parsing covers generated, unfragmented IPv4 datagrams with 20-byte IPv4 headers. The parser checks lengths but does not validate checksums, reassemble streams or implement general application decoders. Keep the server local and stop it after use. The UDP button verifies application delivery only.
+
+## Isolated live packet capture
+
+Run `python3 run.py task1-isolated` from the project root in a disposable Linux lab with Python 3.12+, iproute2 at /usr/sbin/ip and privileges for network namespace creation, link setup and packet sockets. No interface or payload arguments are accepted. The [program](isolated.py) creates a fresh namespace, requires only lo and binds its IPv4 packet socket to that interface. It sends one fixed local datagram, reads one packet with a two-second timeout and compares the decoded addresses, ports, length and content with the connected sockets. Failure stops the run. The process exits without saving raw packets.
+
+[Kali console output](../evidence/task_01/13-kali.txt) shows 20 IPv4 header bytes + 8 UDP header bytes + 19 message bytes = 47 bytes. The port numbers and timestamp vary. This result is independent of the ten offline samples and Task 4.
 
 Potential extensions include synthetic IPv6 examples and checksum exercises. See [Python sockets, RFC 791 and RFC 768](../docs/references.md).

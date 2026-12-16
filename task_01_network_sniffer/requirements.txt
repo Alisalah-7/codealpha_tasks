@@ -1,1 +1,1 @@
-# Runtime uses only Python 3.11+ standard library.
+# Offline runtime requires Python 3.11+. Isolated capture requires Linux, Python 3.12+ and iproute2.

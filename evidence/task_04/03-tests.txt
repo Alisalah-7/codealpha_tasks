@@ -10,6 +10,6 @@ test_rotation (test_lab.Pipeline.test_rotation) ... ok
 test_tickets (test_lab.Pipeline.test_tickets) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.626s
+Ran 10 tests in 0.483s
 
 OK

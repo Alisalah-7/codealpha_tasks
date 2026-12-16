@@ -1,6 +1,7 @@
 import socket
 
 HOST = '127.0.0.1'
+MESSAGE = b'LAB: hello loopback'
 
 
 def exchange():
@@ -10,7 +11,7 @@ def exchange():
             sock.settimeout(2)
         tx.connect(rx.getsockname())
         rx.connect(tx.getsockname())
-        message = b'LAB: hello loopback'
+        message = MESSAGE
         tx.send(message)
         if rx.recv(256) != message:
             raise ValueError('Unexpected demo message')
